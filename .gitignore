@@ -1,0 +1,4 @@
+# Build-Artefakte / lokale Läufe
+snapshots/
+*.local.json
+.report-out/
