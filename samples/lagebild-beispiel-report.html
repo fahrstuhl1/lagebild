@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagebild – Muster Maschinenbau GmbH</title>
+<style>
+  :root {
+    --akzent: #1f3d5c;
+    --akzent-hell: #eef2f7;
+    --text: #1a1a1a;
+    --grau: #5b6470;
+    --linie: #d9dee4;
+    --rot: #b3261e;      --rot-bg: #fbeae8;
+    --gelb: #9a6700;     --gelb-bg: #fdf3df;
+    --gruen: #1f6b3b;    --gruen-bg: #e7f3ec;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text); line-height: 1.5; margin: 0;
+    background: #f4f5f7; font-size: 15px;
+  }
+  .blatt {
+    max-width: 940px; margin: 0 auto; background: #fff;
+    padding: 40px 48px; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  }
+  h1, h2, h3 { color: var(--akzent); font-weight: 600; line-height: 1.25; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  h2 {
+    font-size: 21px; margin: 40px 0 14px;
+    border-bottom: 2px solid var(--akzent); padding-bottom: 6px;
+  }
+  h3 { font-size: 16px; margin: 20px 0 8px; }
+  p { margin: 8px 0; }
+  a { color: var(--akzent); }
+  .grau { color: var(--grau); }
+  .klein { font-size: 13px; }
+  .mono { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 12px; }
+
+  /* Deckblatt */
+  .deckblatt { border-bottom: 3px solid var(--akzent); padding-bottom: 20px; margin-bottom: 8px; }
+  .deckblatt .produkt { letter-spacing: .18em; text-transform: uppercase; font-size: 13px; color: var(--grau); }
+  .vertrauen {
+    display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 3px;
+    background: var(--akzent-hell); color: var(--akzent); font-size: 12.5px;
+  }
+  .kennzahlzeile { margin-top: 14px; font-size: 14px; color: var(--grau); }
+  .kennzahlzeile strong { color: var(--text); }
+
+  /* Ampel-Kacheln */
+  .kacheln { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0; }
+  .kachel {
+    flex: 1 1 150px; border: 1px solid var(--linie); border-radius: 6px;
+    padding: 14px 16px; text-align: center;
+  }
+  .kachel .zahl { font-size: 34px; font-weight: 700; line-height: 1; }
+  .kachel .label { font-size: 12.5px; color: var(--grau); margin-top: 6px; text-transform: uppercase; letter-spacing: .04em; }
+  .kachel.rot   { background: var(--rot-bg); }   .kachel.rot .zahl   { color: var(--rot); }
+  .kachel.gelb  { background: var(--gelb-bg); }  .kachel.gelb .zahl  { color: var(--gelb); }
+  .kachel.gruen { background: var(--gruen-bg); } .kachel.gruen .zahl { color: var(--gruen); }
+  .kachel.euro  { background: var(--akzent-hell); }
+  .kachel.euro .zahl { color: var(--akzent); font-size: 26px; }
+
+  /* Top-Findings */
+  ol.top { margin: 10px 0; padding-left: 22px; }
+  ol.top li { margin: 7px 0; }
+  .pill {
+    display: inline-block; min-width: 9px; padding: 1px 8px; border-radius: 10px;
+    font-size: 11px; font-weight: 600; vertical-align: middle; margin-right: 6px;
+    text-transform: uppercase; letter-spacing: .03em;
+  }
+  .pill.rot { background: var(--rot); color: #fff; }
+  .pill.gelb { background: var(--gelb); color: #fff; }
+  .pill.info { background: #4a5a6a; color: #fff; }
+  .pill.gruen { background: var(--gruen); color: #fff; }
+
+  /* Tabellen */
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 9px; border-bottom: 1px solid var(--linie); vertical-align: top; }
+  th { background: var(--akzent-hell); color: var(--akzent); font-weight: 600; }
+  tbody tr:nth-child(even) { background: #fafbfc; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 18px; margin: 8px 0; font-size: 14px; }
+  .kv dt { color: var(--grau); }
+  .kv dd { margin: 0; }
+
+  /* Findings */
+  .finding { border: 1px solid var(--linie); border-left-width: 5px; border-radius: 5px; margin: 12px 0; }
+  .finding.rot  { border-left-color: var(--rot); }
+  .finding.gelb { border-left-color: var(--gelb); }
+  .finding.info { border-left-color: #4a5a6a; }
+  .finding > summary { list-style: none; cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--akzent); }
+  .finding > summary::-webkit-details-marker { display: none; }
+  .finding > summary .titel { font-size: 15.5px; }
+  .finding .inhalt { padding: 0 16px 14px; }
+  .finding .meta { font-size: 12.5px; color: var(--grau); font-weight: 400; }
+  .empfehlung { background: var(--akzent-hell); border-radius: 4px; padding: 8px 12px; margin-top: 8px; font-size: 13.5px; }
+  .empfehlung strong { color: var(--akzent); }
+  .objekte { columns: 2; column-gap: 24px; font-size: 12.5px; margin-top: 8px; }
+  .objekte div { break-inside: avoid; padding: 1px 0; }
+
+  /* Delta */
+  .del-neu    { color: var(--gruen); }
+  .del-weg    { color: var(--rot); text-decoration: line-through; }
+  .highlight-box { background: var(--rot-bg); border: 1px solid #ecc7c3; border-radius: 5px; padding: 10px 14px; margin: 10px 0; }
+  .highlight-box .pill { background: var(--rot); color:#fff; }
+  .beispiel-wz { position: relative; border: 1px dashed #b9c2cc; border-radius: 6px; padding: 14px 16px; background: #fbfcfd; }
+  .beispiel-tag {
+    display: inline-block; background: #6b7684; color: #fff; font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 3px; margin-bottom: 8px;
+  }
+
+  details.anhang > summary { cursor: pointer; font-weight: 600; color: var(--akzent); padding: 8px 0; }
+  .werkzeugleiste { margin: 8px 0 0; }
+  .btn {
+    font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid var(--linie);
+    background: #fff; border-radius: 4px; cursor: pointer; color: var(--akzent);
+  }
+  .fuss { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--linie); font-size: 12px; color: var(--grau); }
+  .warnung { background: var(--gelb-bg); border: 1px solid #e8d6a8; border-radius: 5px; padding: 10px 14px; margin: 14px 0; font-size: 13.5px; }
+
+  @media print {
+    body { background: #fff; font-size: 11.5px; }
+    .blatt { box-shadow: none; max-width: none; margin: 0; padding: 0 12mm; }
+    .no-print { display: none !important; }
+    h2 { margin-top: 22px; }
+    section { break-inside: avoid; }
+    .seite-umbruch { break-before: page; }
+    .seite-zusammen { break-inside: avoid; }
+    details:not([open]) > *:not(summary) { display: block !important; }
+    details > summary { list-style: none; }
+    .kachel .zahl { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="blatt">
+
+  <section class="deckblatt">
+    <div class="produkt">Lagebild · IT-Bestands- und Veränderungsreport</div>
+    <h1>Muster Maschinenbau GmbH</h1>
+    <div class="vertrauen">Automatisch erhoben · Stand 01.07.2026, 00:00 Uhr</div>
+    <div class="kennzahlzeile"><strong>151</strong> Benutzer · <strong>180</strong> Computer · <strong>2</strong> Domain Controller · <strong>155</strong> Cloud-Konten · <strong>3</strong> Lizenzpakete</div>
+  </section>
+
+  
+
+  <section class="seite-zusammen">
+    <h2>Management-Zusammenfassung</h2>
+    <div class="kacheln"><div class="kachel rot"><div class="zahl">6</div><div class="label">Kritische Findings</div></div>
+<div class="kachel gelb"><div class="zahl">6</div><div class="label">Warnungen</div></div>
+<div class="kachel gruen"><div class="zahl">1</div><div class="label">Unauffällige Prüfpunkte (von 15)</div></div>
+<div class="kachel euro"><div class="zahl">2.064,00 €</div><div class="label">Vermeidbare Lizenzkosten / Jahr</div></div></div>
+    <h3>Die wichtigsten Punkte</h3>
+    <ol class="top"><li><span class="pill rot">Kritisch</span>10 Benutzerkonten sind seit über 90 Tagen ungenutzt und sollten deaktiviert werden.</li>
+<li><span class="pill rot">Kritisch</span>5 ungenutzte Bezahllizenzen kosten rund 2.064,00 € pro Jahr unnötig.</li>
+<li><span class="pill rot">Kritisch</span>3 Konten haben ein Kennwort, das nie abläuft – davon mindestens eines mit Administratorrechten.</li>
+<li><span class="pill rot">Kritisch</span>2 Geräte laufen mit veralteten Betriebssystemen ohne Sicherheitsupdates.</li>
+<li><span class="pill rot">Kritisch</span>2 Administratorkonten sind nicht durch Multifaktor-Authentifizierung geschützt.</li></ol>
+  </section>
+
+  <section>
+    <h2>Hybrid-Übersicht</h2>
+    <dl class="kv">
+  <dt>Synchronisierte Konten (AD ↔ Cloud)</dt><dd>147</dd>
+  <dt>Nur lokal (kein Cloud-Pendant)</dt><dd>4</dd>
+  <dt>Nur Cloud (kein lokales Pendant)</dt><dd>2</dd>
+  <dt>Entra-Connect-Synchronisation</dt><dd>zuletzt 30.06.2026, 23:31 Uhr</dd>
+  <dt>Entra-Connect-Server</dt><dd class="mono">AADCONNECT01</dd>
+</dl>
+<table><thead><tr><th>Schweregrad</th><th>Befund</th></tr></thead><tbody><tr><td><span class="pill gelb">Warnung</span></td><td>3 Administratorkonten existieren nur in der Cloud oder nur lokal – leicht zu übersehen.</td></tr><tr><td><span class="pill info">Hinweis</span></td><td>Bei 1 Konten unterscheidet sich der Anmeldename zwischen lokal und Cloud.</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>Veränderungen seit letztem Lauf</h2>
+    <p class="grau klein">Vergleich 30.06.2026 → 01.07.2026</p>
+<div class="highlight-box"><strong>Sicherheitsrelevante Veränderungen</strong><ul class="top"><li><span class="pill rot">Neues Mitglied in privilegierter Gruppe</span>n.weber@muster-maschinenbau.de → Domain Admins</li><li><span class="pill rot">Neue Enterprise App</span>CRM Sync (neu)</li><li><span class="pill rot">Neue Conditional-Access-Policy</span>MFA fuer alle Nutzer (aktiv)</li><li><span class="pill rot">Konto reaktiviert</span>Werner Alt</li><li><span class="pill rot">Neue Admin-Rolle</span>Bernd Frank: User Administrator</li><li><span class="pill rot">Konto reaktiviert</span>Werner Alt (lokal)</li></ul></div>
+<h3>Benutzerkonten (lokal)</h3><table><thead><tr><th>Neu / Entfernt</th></tr></thead><tbody><tr><td><span class="del-neu">+ k.sommer.neu@muster-maschinenbau.de</span></td></tr><tr><td><span class="del-weg">k.frank@muster-maschinenbau.de</span></td></tr></tbody></table>
+<h3>Computerkonten</h3><table><thead><tr><th>Neu / Entfernt</th></tr></thead><tbody><tr><td><span class="del-weg">WS-STALE-01</span></td></tr></tbody></table>
+<h3>Cloud-Konten</h3><table><thead><tr><th>Neu / Entfernt</th></tr></thead><tbody><tr><td><span class="del-neu">+ 3f2a0155-7d31-4e55-9a01-3b6d2f1e0155</span></td></tr><tr><td><span class="del-neu">+ 3f2a0156-7d31-4e55-9a01-3b6d2f1e0156</span></td></tr><tr><td><span class="del-weg">3f2a0001-7d31-4e55-9a01-3b6d2f1e0001</span></td></tr></tbody></table>
+<h3>Enterprise Apps</h3><table><thead><tr><th>Neu / Entfernt</th></tr></thead><tbody><tr><td><span class="del-neu">+ a1b2c3d4-0009-4e55-9a01-999999999999</span></td></tr></tbody></table>
+<h3>Conditional-Access-Policies</h3><table><thead><tr><th>Neu / Entfernt</th></tr></thead><tbody><tr><td><span class="del-neu">+ ca-mfa-all</span></td></tr></tbody></table>
+<h3>Privilegierte Gruppen</h3><table><thead><tr><th>Gruppe</th><th>Mitglieder-Änderung</th></tr></thead><tbody><tr><td>Domain Admins</td><td><span class="del-neu">+ n.weber@muster-maschinenbau.de</span></td></tr></tbody></table>
+<h3>Passwortrichtlinie</h3><table><thead><tr><th>Einstellung</th><th>Änderung</th></tr></thead><tbody><tr><td>minPasswordLength</td><td><span class="del-weg">8</span> → <span class="del-neu">12</span></td></tr></tbody></table>
+  </section>
+
+  <section class="seite-umbruch">
+    <h2>Notfall-Steckbrief</h2>
+    <p class="klein grau">Die Seite zum Ausdrucken – wenn die IT-Verantwortung kurzfristig übernommen werden muss.</p>
+    <h3>Domain Controller &amp; Rollen</h3>
+<table><thead><tr><th>Name</th><th>Betriebssystem</th><th>IPv4</th><th>Standort</th><th>FSMO-Rollen</th><th>Letzter Neustart</th></tr></thead><tbody><tr><td class="mono">DC01</td><td>Windows Server 2022</td><td class="mono">10.10.0.10</td><td>Zentrale</td><td>PDCEmulator, RIDMaster, InfrastructureMaster, SchemaMaster, DomainNamingMaster</td><td>09.06.2026</td></tr><tr><td class="mono">DC02</td><td>Windows Server 2019</td><td class="mono">10.10.0.11</td><td>Werk-Sued</td><td>—</td><td>28.11.2025</td></tr></tbody></table>
+<div class="kv">
+  <dt>Domäne</dt><dd class="mono">muster-maschinenbau.local</dd>
+  <dt>Tenant-ID</dt><dd class="mono">8f4b2c9a-7d31-4e55-9a01-3b6d2f1e77aa</dd>
+  <dt>Entra-Connect-Server</dt><dd class="mono">AADCONNECT01</dd>
+</div>
+<h3>Privilegierte Konten – lokal (Domain/Enterprise Admins)</h3>
+<div class="objekte"><div class="mono">a.wirth@muster-maschinenbau.de</div><div class="mono">s.kraus@muster-maschinenbau.de</div><div class="mono">m.becker@muster-maschinenbau.de</div><div class="mono">p.ludwig@muster-maschinenbau.de</div><div class="mono">old.admin@muster-maschinenbau.de</div><div class="mono">svc-backup@muster-maschinenbau.de</div><div class="mono">n.weber@muster-maschinenbau.de</div></div>
+<h3>Privilegierte Konten – Cloud (Entra-Admin-Rollen)</h3>
+<div class="objekte"><div class="mono">b.frank@muster-maschinenbau.de (User Administrator)</div><div class="mono">a.wirth@muster-maschinenbau.de (Global Administrator)</div><div class="mono">s.kraus@muster-maschinenbau.de (Global Administrator)</div><div class="mono">m.becker@muster-maschinenbau.de (Global Administrator)</div><div class="mono">p.ludwig@muster-maschinenbau.de (Global Administrator)</div><div class="mono">notfall.admin@muster-maschinenbau.de (Global Administrator)</div></div>
+<h3>Lizenzübersicht</h3>
+<table><thead><tr><th>Paket</th><th class="num">Gekauft</th><th class="num">Zugewiesen</th><th class="num">Preis/Nutzer/Monat</th></tr></thead><tbody><tr><td>Microsoft 365 E3</td><td class="num">160</td><td class="num">133</td><td class="num">34,40 €</td></tr><tr><td>Microsoft 365 E5</td><td class="num">5</td><td class="num">1</td><td class="num">54,90 €</td></tr><tr><td>Microsoft 365 Business Premium</td><td class="num">20</td><td class="num">1</td><td class="num">20,60 €</td></tr></tbody></table>
+  </section>
+
+  <section class="seite-umbruch">
+    <h2>Alle Findings im Detail</h2>
+    <div class="werkzeugleiste no-print">
+      <button class="btn" onclick="alleDetails(true)">Alle ausklappen</button>
+      <button class="btn" onclick="alleDetails(false)">Alle einklappen</button>
+    </div>
+    <details class="finding rot" open>
+  <summary><span class="pill rot">Kritisch</span> <span class="titel">Verwaiste Benutzerkonten</span> <span class="meta">· Kontenhygiene · 10 betroffen</span></summary>
+  <div class="inhalt">
+    <p>10 aktive Benutzerkonten haben sich seit mehr als 90 Tagen nicht angemeldet. Solche Konten sind ein bevorzugtes Angriffsziel und sollten deaktiviert werden.</p>
+    <div class="objekte"><div>• Jan Wolf</div><div>• Christian Baumann</div><div>• Anja Mayer</div><div>• Bernd Schmidt</div><div>• Stefan Werner</div><div>• Kerstin Richter</div><div>• Frank Beck</div><div>• Susanne Braun</div><div>• Nadine Roth</div><div>• Werner Alt</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> Konten prüfen und deaktivieren; nach einer Karenzzeit löschen. Betroffen u. a.: Jan Wolf, Christian Baumann, Anja Mayer, Bernd Schmidt, Stefan Werner, Kerstin Richter … (+4 weitere).</div>
+  </div>
+</details>
+<details class="finding rot" open>
+  <summary><span class="pill rot">Kritisch</span> <span class="titel">Bezahllizenzen auf inaktiven Konten</span> <span class="meta">· Lizenzkosten · 5 betroffen</span></summary>
+  <div class="inhalt">
+    <p>5 kostenpflichtige Microsoft-365-Lizenzen sind Konten zugewiesen, die sich seit über 60 Tagen nicht angemeldet haben. Das verursacht rund 172,00 € pro Monat (2.064,00 € pro Jahr) an vermeidbaren Kosten.</p>
+    <div class="objekte"><div>• Markus Scholz</div><div>• Holger Wagner</div><div>• Uwe Werner</div><div>• Markus Kaiser</div><div>• Petra Winkler</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> Lizenzen einziehen oder herabstufen. Betroffen: Markus Scholz, Holger Wagner, Uwe Werner, Markus Kaiser, Petra Winkler.</div>
+  </div>
+</details>
+<details class="finding rot" open>
+  <summary><span class="pill rot">Kritisch</span> <span class="titel">Kennwörter ohne Ablaufdatum</span> <span class="meta">· Kennwortrichtlinie · 3 betroffen</span></summary>
+  <div class="inhalt">
+    <p>3 Konten mit dauerhaft gültigem Kennwort liegen außerhalb der dokumentierten Service-Konten-OU. Dauerhaft gültige Kennwörter privilegierter Konten sind besonders kritisch.</p>
+    <div class="objekte"><div>• Rainer Sommer</div><div>• Gisela Vogt</div><div>• Martina Becker</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> Kennwortablauf aktivieren oder Konten in die Service-Konten-OU verschieben und dokumentieren. Betroffen: Rainer Sommer, Gisela Vogt, Martina Becker.</div>
+  </div>
+</details>
+<details class="finding rot" open>
+  <summary><span class="pill rot">Kritisch</span> <span class="titel">Betriebssysteme ohne Herstellersupport</span> <span class="meta">· Betriebssysteme · 2 betroffen</span></summary>
+  <div class="inhalt">
+    <p>2 Systeme laufen mit einem Betriebssystem ohne Sicherheitsupdates (z. B. Windows 7/8.1, Server 2012 R2). Sie sind dauerhaft verwundbar.</p>
+    <div class="objekte"><div>• WS-ALT-02 (Windows 8.1 Pro)</div><div>• SRV-ALT-01 (Windows Server 2012 R2)</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> Systeme kurzfristig ablösen oder isolieren. Betroffen: WS-ALT-02 (Windows 8.1 Pro), SRV-ALT-01 (Windows Server 2012 R2).</div>
+  </div>
+</details>
+<details class="finding rot" open>
+  <summary><span class="pill rot">Kritisch</span> <span class="titel">Administratoren ohne MFA</span> <span class="meta">· Identitaetssicherheit · 2 betroffen</span></summary>
+  <div class="inhalt">
+    <p>2 Konten mit Administratorrollen können keine Multifaktor-Authentifizierung nutzen. Kompromittierte Admin-Zugänge ohne MFA sind das häufigste Einfallstor.</p>
+    <div class="objekte"><div>• Martina Becker</div><div>• Peter Ludwig</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> MFA für alle administrativen Konten verpflichtend einrichten. Betroffen: Martina Becker, Peter Ludwig.</div>
+  </div>
+</details>
+<details class="finding rot" open>
+  <summary><span class="pill rot">Kritisch</span> <span class="titel">Veraltete Konten mit Höchstrechten</span> <span class="meta">· Privilegierte Konten · 1 betroffen</span></summary>
+  <div class="inhalt">
+    <p>1 deaktivierte oder seit langem ungenutzte Konten sind weiterhin Mitglied höchstprivilegierter Gruppen. Das ist ein unmittelbares Sicherheitsrisiko.</p>
+    <div class="objekte"><div>• Werner Alt</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> Betroffene Konten sofort aus den privilegierten Gruppen entfernen. Betroffen: Werner Alt.</div>
+  </div>
+</details>
+<details class="finding gelb" open>
+  <summary><span class="pill gelb">Warnung</span> <span class="titel">Verwaiste Computerkonten</span> <span class="meta">· Kontenhygiene · 7 betroffen</span></summary>
+  <div class="inhalt">
+    <p>7 aktive Computerkonten haben sich seit mehr als 90 Tagen nicht angemeldet. Sie deuten auf ausgemusterte oder verwaiste Geräte hin.</p>
+    <div class="objekte"><div>• WS-STALE-02</div><div>• WS-STALE-03</div><div>• WS-STALE-04</div><div>• WS-STALE-05</div><div>• WS-STALE-06</div><div>• WS-STALE-07</div><div>• WS-STALE-08</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> Geräte verifizieren und Computerkonten bereinigen. Betroffen u. a.: WS-STALE-02, WS-STALE-03, WS-STALE-04, WS-STALE-05, WS-STALE-06, WS-STALE-07 … (+1 weitere).</div>
+  </div>
+</details>
+<details class="finding gelb" open>
+  <summary><span class="pill gelb">Warnung</span> <span class="titel">Zu viele Domain/Enterprise Admins</span> <span class="meta">· Privilegierte Konten · 7 betroffen</span></summary>
+  <div class="inhalt">
+    <p>Die Gruppe Domain Admins enthält 7 Mitglieder. Ein kleiner, klar begründeter Kreis privilegierter Konten reduziert die Angriffsfläche.</p>
+    <div class="objekte"><div>• a.wirth@muster-maschinenbau.de</div><div>• s.kraus@muster-maschinenbau.de</div><div>• m.becker@muster-maschinenbau.de</div><div>• p.ludwig@muster-maschinenbau.de</div><div>• old.admin@muster-maschinenbau.de</div><div>• svc-backup@muster-maschinenbau.de</div><div>• n.weber@muster-maschinenbau.de</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> Mitgliederkreis auf das Notwendige reduzieren und regelmäßig rezertifizieren.</div>
+  </div>
+</details>
+<details class="finding gelb" open>
+  <summary><span class="pill gelb">Warnung</span> <span class="titel">Anzahl globaler Administratoren</span> <span class="meta">· Privilegierte Konten · 5 betroffen</span></summary>
+  <div class="inhalt">
+    <p>Es sind 5 globale Administratoren vorhanden. Empfohlen sind zwei bis vier – genug für den Betrieb, wenige genug für die Sicherheit. Zwei Break-Glass-Konten sollten dabei bewusst vorgehalten werden.</p>
+    <div class="objekte"><div>• Andreas Wirth</div><div>• Sabine Kraus</div><div>• Martina Becker</div><div>• Peter Ludwig</div><div>• Notfall Administrator</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> Anzahl globaler Administratoren auf zwei bis vier reduzieren; Notfallkonten dokumentieren.</div>
+  </div>
+</details>
+<details class="finding gelb" open>
+  <summary><span class="pill gelb">Warnung</span> <span class="titel">Veraltete Gastkonten</span> <span class="meta">· Gastkonten · 5 betroffen</span></summary>
+  <div class="inhalt">
+    <p>5 Gastkonten haben sich seit über 180 Tagen nicht angemeldet. Ungenutzte Gastzugänge erweitern die Angriffsfläche unnötig.</p>
+    <div class="objekte"><div>• Extern Audit</div><div>• Partner Vertrieb</div><div>• Berater Netzwerk</div><div>• Alt Lieferant</div><div>• Neu Gast</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> Gastkonten prüfen und entfernen. Betroffen u. a.: Extern Audit, Partner Vertrieb, Berater Netzwerk, Alt Lieferant, Neu Gast.</div>
+  </div>
+</details>
+<details class="finding gelb" open>
+  <summary><span class="pill gelb">Warnung</span> <span class="titel">Enterprise Apps mit weitreichenden Rechten</span> <span class="meta">· App-Registrierungen · 3 betroffen</span></summary>
+  <div class="inhalt">
+    <p>3 registrierte Anwendungen besitzen hochprivilegierte Berechtigungen auf das Verzeichnis oder Postfächer. Solche Apps sind lohnende Ziele und müssen begründet sein.</p>
+    <div class="objekte"><div>• Backup Connector (Directory.ReadWrite.All)</div><div>• Mail Archiv Service (Mail.Read, Mail.ReadWrite)</div><div>• CRM Sync (neu) (Directory.ReadWrite.All, User.ReadWrite.All)</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> Berechtigungen der Apps prüfen und auf das Notwendige reduzieren. Betroffen: Backup Connector (Directory.ReadWrite.All), Mail Archiv Service (Mail.Read, Mail.ReadWrite), CRM Sync (neu) (Directory.ReadWrite.All, User.ReadWrite.All).</div>
+  </div>
+</details>
+<details class="finding gelb" open>
+  <summary><span class="pill gelb">Warnung</span> <span class="titel">Admin-Konten ohne Gegenstück</span> <span class="meta">· Hybrid-Privilegien · 3 betroffen</span></summary>
+  <div class="inhalt">
+    <p>3 administrative Konten existieren nur in einer der beiden Welten (nur Cloud bzw. nur lokal). Solche Konten werden bei Sperrungen leicht übersehen.</p>
+    <div class="objekte"><div>• notfall.admin@muster-maschinenbau.de</div><div>• l.fischer@muster-maschinenbau.de</div><div>• svc-backup@muster-maschinenbau.de</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> Reine Cloud- und reine lokale Admin-Konten bewusst dokumentieren oder angleichen. Betroffen: notfall.admin@muster-maschinenbau.de, l.fischer@muster-maschinenbau.de, svc-backup@muster-maschinenbau.de.</div>
+  </div>
+</details>
+<details class="finding info" open>
+  <summary><span class="pill info">Hinweis</span> <span class="titel">Domain Controller lange nicht neu gestartet</span> <span class="meta">· Betriebssysteme · 1 betroffen</span></summary>
+  <div class="inhalt">
+    <p>1 Domain Controller wurden seit ungewöhnlich langer Zeit nicht neu gestartet. Das kann auf ausstehende Sicherheitsupdates hindeuten.</p>
+    <div class="objekte"><div>• DC02</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> Patch-Stand prüfen und Wartungsfenster einplanen. Betroffen: DC02.</div>
+  </div>
+</details>
+<details class="finding info" open>
+  <summary><span class="pill info">Hinweis</span> <span class="titel">Richtlinien dauerhaft im Testmodus</span> <span class="meta">· Conditional Access · 1 betroffen</span></summary>
+  <div class="inhalt">
+    <p>1 Conditional-Access-Richtlinien laufen seit über 90 Tagen nur im Report-Only-Modus und schützen daher nicht aktiv.</p>
+    <div class="objekte"><div>• MFA fuer alle (Testphase)</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> Report-Only-Richtlinien auswerten und scharf schalten. Betroffen: MFA fuer alle (Testphase).</div>
+  </div>
+</details>
+<details class="finding info" open>
+  <summary><span class="pill info">Hinweis</span> <span class="titel">Abweichende Anmeldenamen</span> <span class="meta">· Hybrid-Konsistenz · 1 betroffen</span></summary>
+  <div class="inhalt">
+    <p>Bei 1 synchronisierten Konten weicht der Anmeldename (UPN) zwischen lokalem AD und Entra ID ab. Das kann Anmeldeprobleme und Fehlzuordnungen verursachen.</p>
+    <div class="objekte"><div>• n.weber@muster-maschinenbau.de → nicole.weber@muster-maschinenbau.de</div></div>
+    <div class="empfehlung"><strong>Empfehlung:</strong> UPN-Attribute zwischen beiden Welten angleichen. Beispiele: n.weber@muster-maschinenbau.de → nicole.weber@muster-maschinenbau.de.</div>
+  </div>
+</details>
+  </section>
+
+  <section class="seite-umbruch">
+    <h2>Anhang: Rohdaten</h2>
+    <details class="anhang"><summary>Benutzer (151)</summary><table><thead><tr><th>UPN</th><th>Name</th><th>Status</th><th>Letzte Anmeldung</th></tr></thead><tbody><tr><td class="mono">b.frank@muster-maschinenbau.de</td><td>Bernd Frank</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">m.lorenz@muster-maschinenbau.de</td><td>Marco Lorenz</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">k.werner@muster-maschinenbau.de</td><td>Kai Werner</td><td>aktiv</td><td>06.06.2026</td></tr><tr><td class="mono">h.winkler@muster-maschinenbau.de</td><td>Holger Winkler</td><td>aktiv</td><td>06.06.2026</td></tr><tr><td class="mono">s.weiss@muster-maschinenbau.de</td><td>Sandra Weiss</td><td>aktiv</td><td>23.06.2026</td></tr><tr><td class="mono">s.huber@muster-maschinenbau.de</td><td>Simone Huber</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">m.keller@muster-maschinenbau.de</td><td>Markus Keller</td><td>aktiv</td><td>11.06.2026</td></tr><tr><td class="mono">m.lang@muster-maschinenbau.de</td><td>Martina Lang</td><td>aktiv</td><td>13.06.2026</td></tr><tr><td class="mono">k.winkler@muster-maschinenbau.de</td><td>Kerstin Winkler</td><td>aktiv</td><td>22.06.2026</td></tr><tr><td class="mono">m.frank@muster-maschinenbau.de</td><td>Melanie Frank</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">s.berger@muster-maschinenbau.de</td><td>Simone Berger</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">m.koenig@muster-maschinenbau.de</td><td>Marco Koenig</td><td>aktiv</td><td>14.06.2026</td></tr><tr><td class="mono">s.vogel@muster-maschinenbau.de</td><td>Susanne Vogel</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">m.peters@muster-maschinenbau.de</td><td>Martina Peters</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">m.schulz@muster-maschinenbau.de</td><td>Marco Schulz</td><td>aktiv</td><td>12.06.2026</td></tr><tr><td class="mono">s.krause@muster-maschinenbau.de</td><td>Silke Krause</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">d.huber@muster-maschinenbau.de</td><td>Daniela Huber</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">f.fuchs@muster-maschinenbau.de</td><td>Frank Fuchs</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">j.kraus@muster-maschinenbau.de</td><td>Jens Kraus</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">m.braun@muster-maschinenbau.de</td><td>Marco Braun</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">s.friedrich@muster-maschinenbau.de</td><td>Sven Friedrich</td><td>aktiv</td><td>23.06.2026</td></tr><tr><td class="mono">s.fischer@muster-maschinenbau.de</td><td>Silke Fischer</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">u.koehler@muster-maschinenbau.de</td><td>Uwe Koehler</td><td>aktiv</td><td>12.06.2026</td></tr><tr><td class="mono">k.fuchs@muster-maschinenbau.de</td><td>Kerstin Fuchs</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">a.lehmann@muster-maschinenbau.de</td><td>Anja Lehmann</td><td>aktiv</td><td>22.06.2026</td></tr><tr><td class="mono">s.wirth@muster-maschinenbau.de</td><td>Sven Wirth</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">p.lehmann@muster-maschinenbau.de</td><td>Petra Lehmann</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">t.neumann@muster-maschinenbau.de</td><td>Thomas Neumann</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">p.fischer@muster-maschinenbau.de</td><td>Petra Fischer</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">m.schwarz@muster-maschinenbau.de</td><td>Marco Schwarz</td><td>aktiv</td><td>09.06.2026</td></tr><tr><td class="mono">p.schmidt@muster-maschinenbau.de</td><td>Petra Schmidt</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">k.werner2@muster-maschinenbau.de</td><td>Katrin Werner</td><td>aktiv</td><td>13.06.2026</td></tr><tr><td class="mono">m.mayer@muster-maschinenbau.de</td><td>Melanie Mayer</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">a.becker@muster-maschinenbau.de</td><td>Andreas Becker</td><td>aktiv</td><td>12.06.2026</td></tr><tr><td class="mono">f.werner@muster-maschinenbau.de</td><td>Frank Werner</td><td>aktiv</td><td>22.06.2026</td></tr><tr><td class="mono">c.lange@muster-maschinenbau.de</td><td>Claudia Lange</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">m.wagner@muster-maschinenbau.de</td><td>Melanie Wagner</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">m.neumann@muster-maschinenbau.de</td><td>Michael Neumann</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">b.huber@muster-maschinenbau.de</td><td>Bernd Huber</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">n.huber@muster-maschinenbau.de</td><td>Nadine Huber</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">h.koenig@muster-maschinenbau.de</td><td>Heike Koenig</td><td>aktiv</td><td>09.06.2026</td></tr><tr><td class="mono">s.weiss2@muster-maschinenbau.de</td><td>Simone Weiss</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">d.schulz@muster-maschinenbau.de</td><td>Daniela Schulz</td><td>aktiv</td><td>13.06.2026</td></tr><tr><td class="mono">k.schulz@muster-maschinenbau.de</td><td>Katrin Schulz</td><td>aktiv</td><td>19.06.2026</td></tr><tr><td class="mono">o.vogel@muster-maschinenbau.de</td><td>Oliver Vogel</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">m.lange@muster-maschinenbau.de</td><td>Manuela Lange</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">r.winkler@muster-maschinenbau.de</td><td>Ralf Winkler</td><td>aktiv</td><td>19.06.2026</td></tr><tr><td class="mono">m.neumann2@muster-maschinenbau.de</td><td>Martina Neumann</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">j.moeller@muster-maschinenbau.de</td><td>Jens Moeller</td><td>aktiv</td><td>06.06.2026</td></tr><tr><td class="mono">d.winkler@muster-maschinenbau.de</td><td>Dirk Winkler</td><td>aktiv</td><td>15.06.2026</td></tr><tr><td class="mono">b.weber@muster-maschinenbau.de</td><td>Birgit Weber</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">t.hoffmann@muster-maschinenbau.de</td><td>Thomas Hoffmann</td><td>aktiv</td><td>12.06.2026</td></tr><tr><td class="mono">f.guenther@muster-maschinenbau.de</td><td>Frank Guenther</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">s.weiss3@muster-maschinenbau.de</td><td>Sabine Weiss</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">p.kraus@muster-maschinenbau.de</td><td>Peter Kraus</td><td>aktiv</td><td>06.06.2026</td></tr><tr><td class="mono">m.friedrich@muster-maschinenbau.de</td><td>Martina Friedrich</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">y.keller@muster-maschinenbau.de</td><td>Yvonne Keller</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">j.kaiser@muster-maschinenbau.de</td><td>Jens Kaiser</td><td>aktiv</td><td>09.06.2026</td></tr><tr><td class="mono">s.koenig@muster-maschinenbau.de</td><td>Simone Koenig</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">r.hoffmann@muster-maschinenbau.de</td><td>Ralf Hoffmann</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">o.peters@muster-maschinenbau.de</td><td>Oliver Peters</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">k.wagner@muster-maschinenbau.de</td><td>Katrin Wagner</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">c.keller@muster-maschinenbau.de</td><td>Christian Keller</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">m.werner@muster-maschinenbau.de</td><td>Melanie Werner</td><td>aktiv</td><td>14.06.2026</td></tr><tr><td class="mono">k.berger@muster-maschinenbau.de</td><td>Katrin Berger</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">s.roth@muster-maschinenbau.de</td><td>Sandra Roth</td><td>aktiv</td><td>23.06.2026</td></tr><tr><td class="mono">k.scholz@muster-maschinenbau.de</td><td>Kai Scholz</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">m.weiss@muster-maschinenbau.de</td><td>Michael Weiss</td><td>aktiv</td><td>10.06.2026</td></tr><tr><td class="mono">p.mueller@muster-maschinenbau.de</td><td>Petra Mueller</td><td>aktiv</td><td>07.06.2026</td></tr><tr><td class="mono">j.wirth@muster-maschinenbau.de</td><td>Jan Wirth</td><td>aktiv</td><td>10.06.2026</td></tr><tr><td class="mono">t.walter@muster-maschinenbau.de</td><td>Thomas Walter</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">k.schmidt@muster-maschinenbau.de</td><td>Kai Schmidt</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">b.frank2@muster-maschinenbau.de</td><td>Birgit Frank</td><td>aktiv</td><td>09.06.2026</td></tr><tr><td class="mono">s.scholz@muster-maschinenbau.de</td><td>Silke Scholz</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">s.huber2@muster-maschinenbau.de</td><td>Simone Huber</td><td>aktiv</td><td>10.06.2026</td></tr><tr><td class="mono">s.beck@muster-maschinenbau.de</td><td>Susanne Beck</td><td>aktiv</td><td>12.06.2026</td></tr><tr><td class="mono">d.schmidt@muster-maschinenbau.de</td><td>Dirk Schmidt</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">m.huber@muster-maschinenbau.de</td><td>Markus Huber</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">p.krueger@muster-maschinenbau.de</td><td>Peter Krueger</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">k.koch@muster-maschinenbau.de</td><td>Katrin Koch</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">m.vogel@muster-maschinenbau.de</td><td>Markus Vogel</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">s.moeller@muster-maschinenbau.de</td><td>Sandra Moeller</td><td>aktiv</td><td>15.06.2026</td></tr><tr><td class="mono">s.braun@muster-maschinenbau.de</td><td>Sven Braun</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">a.neumann@muster-maschinenbau.de</td><td>Anja Neumann</td><td>aktiv</td><td>11.06.2026</td></tr><tr><td class="mono">m.lehmann@muster-maschinenbau.de</td><td>Martina Lehmann</td><td>aktiv</td><td>22.06.2026</td></tr><tr><td class="mono">c.richter@muster-maschinenbau.de</td><td>Christian Richter</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">p.jung@muster-maschinenbau.de</td><td>Peter Jung</td><td>aktiv</td><td>10.06.2026</td></tr><tr><td class="mono">b.walter@muster-maschinenbau.de</td><td>Bernd Walter</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">m.lorenz2@muster-maschinenbau.de</td><td>Melanie Lorenz</td><td>aktiv</td><td>22.06.2026</td></tr><tr><td class="mono">o.koenig@muster-maschinenbau.de</td><td>Oliver Koenig</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">p.krueger2@muster-maschinenbau.de</td><td>Peter Krueger</td><td>aktiv</td><td>19.06.2026</td></tr><tr><td class="mono">t.werner@muster-maschinenbau.de</td><td>Torsten Werner</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">p.koch@muster-maschinenbau.de</td><td>Petra Koch</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">t.herrmann@muster-maschinenbau.de</td><td>Thomas Herrmann</td><td>aktiv</td><td>23.06.2026</td></tr><tr><td class="mono">s.moeller2@muster-maschinenbau.de</td><td>Simone Moeller</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">a.weber@muster-maschinenbau.de</td><td>Andreas Weber</td><td>aktiv</td><td>15.06.2026</td></tr><tr><td class="mono">m.koch@muster-maschinenbau.de</td><td>Manuela Koch</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">s.neumann@muster-maschinenbau.de</td><td>Silke Neumann</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">p.fischer2@muster-maschinenbau.de</td><td>Petra Fischer</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">c.vogel@muster-maschinenbau.de</td><td>Christian Vogel</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">c.wolf@muster-maschinenbau.de</td><td>Claudia Wolf</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">f.ludwig@muster-maschinenbau.de</td><td>Frank Ludwig</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">h.friedrich@muster-maschinenbau.de</td><td>Holger Friedrich</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">m.lorenz3@muster-maschinenbau.de</td><td>Martina Lorenz</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">s.beck2@muster-maschinenbau.de</td><td>Simone Beck</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">b.werner@muster-maschinenbau.de</td><td>Bernd Werner</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">s.becker@muster-maschinenbau.de</td><td>Stefan Becker</td><td>aktiv</td><td>06.06.2026</td></tr><tr><td class="mono">d.moeller@muster-maschinenbau.de</td><td>Dirk Moeller</td><td>aktiv</td><td>22.06.2026</td></tr><tr><td class="mono">u.fischer@muster-maschinenbau.de</td><td>Uwe Fischer</td><td>aktiv</td><td>19.06.2026</td></tr><tr><td class="mono">j.mayer@muster-maschinenbau.de</td><td>Jens Mayer</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">a.krause@muster-maschinenbau.de</td><td>Anja Krause</td><td>aktiv</td><td>19.06.2026</td></tr><tr><td class="mono">p.vogel@muster-maschinenbau.de</td><td>Petra Vogel</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">m.fuchs@muster-maschinenbau.de</td><td>Marco Fuchs</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">h.guenther@muster-maschinenbau.de</td><td>Holger Guenther</td><td>aktiv</td><td>11.06.2026</td></tr><tr><td class="mono">m.kaiser@muster-maschinenbau.de</td><td>Markus Kaiser</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">b.koehler@muster-maschinenbau.de</td><td>Bernd Koehler</td><td>aktiv</td><td>19.06.2026</td></tr><tr><td class="mono">j.koenig@muster-maschinenbau.de</td><td>Julia Koenig</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">k.walter@muster-maschinenbau.de</td><td>Kai Walter</td><td>aktiv</td><td>11.06.2026</td></tr><tr><td class="mono">b.peters@muster-maschinenbau.de</td><td>Bernd Peters</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">s.lorenz@muster-maschinenbau.de</td><td>Sven Lorenz</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">m.huber2@muster-maschinenbau.de</td><td>Manuela Huber</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">c.winkler@muster-maschinenbau.de</td><td>Claudia Winkler</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">j.wolf@muster-maschinenbau.de</td><td>Jan Wolf</td><td>aktiv</td><td>19.09.2025</td></tr><tr><td class="mono">c.baumann@muster-maschinenbau.de</td><td>Christian Baumann</td><td>aktiv</td><td>24.01.2026</td></tr><tr><td class="mono">a.mayer@muster-maschinenbau.de</td><td>Anja Mayer</td><td>aktiv</td><td>16.12.2025</td></tr><tr><td class="mono">b.schmidt@muster-maschinenbau.de</td><td>Bernd Schmidt</td><td>aktiv</td><td>03.03.2026</td></tr><tr><td class="mono">s.werner@muster-maschinenbau.de</td><td>Stefan Werner</td><td>aktiv</td><td>20.09.2025</td></tr><tr><td class="mono">k.richter@muster-maschinenbau.de</td><td>Kerstin Richter</td><td>aktiv</td><td>19.03.2026</td></tr><tr><td class="mono">f.beck@muster-maschinenbau.de</td><td>Frank Beck</td><td>aktiv</td><td>29.12.2025</td></tr><tr><td class="mono">s.braun2@muster-maschinenbau.de</td><td>Susanne Braun</td><td>aktiv</td><td>12.07.2025</td></tr><tr><td class="mono">n.roth@muster-maschinenbau.de</td><td>Nadine Roth</td><td>aktiv</td><td>04.10.2025</td></tr><tr><td class="mono">r.sommer@muster-maschinenbau.de</td><td>Rainer Sommer</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">g.vogt@muster-maschinenbau.de</td><td>Gisela Vogt</td><td>aktiv</td><td>22.06.2026</td></tr><tr><td class="mono">a.wirth@muster-maschinenbau.de</td><td>Andreas Wirth</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">s.kraus@muster-maschinenbau.de</td><td>Sabine Kraus</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">m.becker@muster-maschinenbau.de</td><td>Martina Becker</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">p.ludwig@muster-maschinenbau.de</td><td>Peter Ludwig</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">old.admin@muster-maschinenbau.de</td><td>Werner Alt</td><td>aktiv</td><td>13.10.2025</td></tr><tr><td class="mono">l.fischer@muster-maschinenbau.de</td><td>Lukas Fischer</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">svc-backup@muster-maschinenbau.de</td><td>Dienst Backup</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">svc-sql@muster-maschinenbau.de</td><td>Dienst SQL</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">svc-scan@muster-maschinenbau.de</td><td>Dienst Scan</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">j.klein@muster-maschinenbau.de</td><td>Jens Klein</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">n.weber@muster-maschinenbau.de</td><td>Nicole Weber</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">s.lang@muster-maschinenbau.de</td><td>Simone Lang</td><td>aktiv</td><td>23.06.2026</td></tr><tr><td class="mono">m.scholz@muster-maschinenbau.de</td><td>Markus Scholz</td><td>aktiv</td><td>13.06.2026</td></tr><tr><td class="mono">h.wagner@muster-maschinenbau.de</td><td>Holger Wagner</td><td>aktiv</td><td>14.06.2026</td></tr><tr><td class="mono">u.werner@muster-maschinenbau.de</td><td>Uwe Werner</td><td>aktiv</td><td>11.06.2026</td></tr><tr><td class="mono">m.kaiser2@muster-maschinenbau.de</td><td>Markus Kaiser</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">p.winkler@muster-maschinenbau.de</td><td>Petra Winkler</td><td>aktiv</td><td>23.06.2026</td></tr><tr><td class="mono">k.sommer.neu@muster-maschinenbau.de</td><td>Kai Sommer</td><td>aktiv</td><td>30.06.2026</td></tr></tbody></table></details>
+<details class="anhang"><summary>Computer (180)</summary><table><thead><tr><th>Name</th><th>Betriebssystem</th><th>Status</th><th>Letzte Anmeldung</th></tr></thead><tbody><tr><td class="mono">WS-001</td><td>Windows 10 Pro</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">WS-002</td><td>Windows 10 Pro</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">WS-003</td><td>Windows 10 Pro</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">WS-004</td><td>Windows 11 Pro</td><td>aktiv</td><td>12.06.2026</td></tr><tr><td class="mono">WS-005</td><td>Windows 11 Pro</td><td>aktiv</td><td>15.06.2026</td></tr><tr><td class="mono">WS-006</td><td>Windows 11 Pro</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">WS-007</td><td>Windows 11 Pro</td><td>aktiv</td><td>07.06.2026</td></tr><tr><td class="mono">WS-008</td><td>Windows 10 Pro</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">WS-009</td><td>Windows 11 Pro</td><td>aktiv</td><td>12.06.2026</td></tr><tr><td class="mono">WS-010</td><td>Windows 11 Pro</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">WS-011</td><td>Windows 11 Pro</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">WS-012</td><td>Windows 11 Pro</td><td>aktiv</td><td>09.06.2026</td></tr><tr><td class="mono">WS-013</td><td>Windows 11 Pro</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">WS-014</td><td>Windows 11 Pro</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">WS-015</td><td>Windows 10 Pro</td><td>aktiv</td><td>09.06.2026</td></tr><tr><td class="mono">WS-016</td><td>Windows 11 Pro</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">WS-017</td><td>Windows 11 Pro</td><td>aktiv</td><td>06.06.2026</td></tr><tr><td class="mono">WS-018</td><td>Windows 10 Pro</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">WS-019</td><td>Windows 10 Pro</td><td>aktiv</td><td>09.06.2026</td></tr><tr><td class="mono">WS-020</td><td>Windows 11 Pro</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">WS-021</td><td>Windows 10 Pro</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">WS-022</td><td>Windows 11 Pro</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">WS-023</td><td>Windows 10 Pro</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">WS-024</td><td>Windows 11 Pro</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">WS-025</td><td>Windows 10 Pro</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">WS-026</td><td>Windows 11 Pro</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">WS-027</td><td>Windows 10 Pro</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">WS-028</td><td>Windows 11 Pro</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">WS-029</td><td>Windows 10 Pro</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">WS-030</td><td>Windows 11 Pro</td><td>aktiv</td><td>14.06.2026</td></tr><tr><td class="mono">WS-031</td><td>Windows 10 Pro</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">WS-032</td><td>Windows 11 Pro</td><td>aktiv</td><td>14.06.2026</td></tr><tr><td class="mono">WS-033</td><td>Windows 11 Pro</td><td>aktiv</td><td>15.06.2026</td></tr><tr><td class="mono">WS-034</td><td>Windows 11 Pro</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">WS-035</td><td>Windows 10 Pro</td><td>aktiv</td><td>13.06.2026</td></tr><tr><td class="mono">WS-036</td><td>Windows 11 Pro</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">WS-037</td><td>Windows 11 Pro</td><td>aktiv</td><td>10.06.2026</td></tr><tr><td class="mono">WS-038</td><td>Windows 11 Pro</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">WS-039</td><td>Windows 11 Pro</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">WS-040</td><td>Windows 10 Pro</td><td>aktiv</td><td>07.06.2026</td></tr><tr><td class="mono">WS-041</td><td>Windows 11 Pro</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">WS-042</td><td>Windows 11 Pro</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">WS-043</td><td>Windows 11 Pro</td><td>aktiv</td><td>14.06.2026</td></tr><tr><td class="mono">WS-044</td><td>Windows 11 Pro</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">WS-045</td><td>Windows 10 Pro</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">WS-046</td><td>Windows 11 Pro</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">WS-047</td><td>Windows 11 Pro</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">WS-048</td><td>Windows 11 Pro</td><td>aktiv</td><td>13.06.2026</td></tr><tr><td class="mono">WS-049</td><td>Windows 11 Pro</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">WS-050</td><td>Windows 11 Pro</td><td>aktiv</td><td>22.06.2026</td></tr><tr><td class="mono">WS-051</td><td>Windows 11 Pro</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">WS-052</td><td>Windows 11 Pro</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">WS-053</td><td>Windows 11 Pro</td><td>aktiv</td><td>09.06.2026</td></tr><tr><td class="mono">WS-054</td><td>Windows 11 Pro</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">WS-055</td><td>Windows 10 Pro</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">WS-056</td><td>Windows 10 Pro</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">WS-057</td><td>Windows 11 Pro</td><td>aktiv</td><td>14.06.2026</td></tr><tr><td class="mono">WS-058</td><td>Windows 11 Pro</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">WS-059</td><td>Windows 10 Pro</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">WS-060</td><td>Windows 11 Pro</td><td>aktiv</td><td>12.06.2026</td></tr><tr><td class="mono">WS-061</td><td>Windows 11 Pro</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">WS-062</td><td>Windows 11 Pro</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">WS-063</td><td>Windows 11 Pro</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">WS-064</td><td>Windows 11 Pro</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">WS-065</td><td>Windows 11 Pro</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">WS-066</td><td>Windows 10 Pro</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">WS-067</td><td>Windows 11 Pro</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">WS-068</td><td>Windows 10 Pro</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">WS-069</td><td>Windows 10 Pro</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">WS-070</td><td>Windows 11 Pro</td><td>aktiv</td><td>15.06.2026</td></tr><tr><td class="mono">WS-071</td><td>Windows 11 Pro</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">WS-072</td><td>Windows 11 Pro</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">WS-073</td><td>Windows 11 Pro</td><td>aktiv</td><td>22.06.2026</td></tr><tr><td class="mono">WS-074</td><td>Windows 11 Pro</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">WS-075</td><td>Windows 10 Pro</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">WS-076</td><td>Windows 10 Pro</td><td>aktiv</td><td>15.06.2026</td></tr><tr><td class="mono">WS-077</td><td>Windows 11 Pro</td><td>aktiv</td><td>11.06.2026</td></tr><tr><td class="mono">WS-078</td><td>Windows 10 Pro</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">WS-079</td><td>Windows 11 Pro</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">WS-080</td><td>Windows 10 Pro</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">WS-081</td><td>Windows 11 Pro</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">WS-082</td><td>Windows 11 Pro</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">WS-083</td><td>Windows 11 Pro</td><td>aktiv</td><td>11.06.2026</td></tr><tr><td class="mono">WS-084</td><td>Windows 11 Pro</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">WS-085</td><td>Windows 10 Pro</td><td>aktiv</td><td>22.06.2026</td></tr><tr><td class="mono">WS-086</td><td>Windows 10 Pro</td><td>aktiv</td><td>09.06.2026</td></tr><tr><td class="mono">WS-087</td><td>Windows 10 Pro</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">WS-088</td><td>Windows 11 Pro</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">WS-089</td><td>Windows 11 Pro</td><td>aktiv</td><td>07.06.2026</td></tr><tr><td class="mono">WS-090</td><td>Windows 10 Pro</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">WS-091</td><td>Windows 10 Pro</td><td>aktiv</td><td>14.06.2026</td></tr><tr><td class="mono">WS-092</td><td>Windows 11 Pro</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">WS-093</td><td>Windows 10 Pro</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">WS-094</td><td>Windows 11 Pro</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">WS-095</td><td>Windows 10 Pro</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">WS-096</td><td>Windows 10 Pro</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">WS-097</td><td>Windows 11 Pro</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">WS-098</td><td>Windows 11 Pro</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">WS-099</td><td>Windows 11 Pro</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">WS-100</td><td>Windows 11 Pro</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">WS-101</td><td>Windows 11 Pro</td><td>aktiv</td><td>15.06.2026</td></tr><tr><td class="mono">WS-102</td><td>Windows 11 Pro</td><td>aktiv</td><td>22.06.2026</td></tr><tr><td class="mono">WS-103</td><td>Windows 11 Pro</td><td>aktiv</td><td>09.06.2026</td></tr><tr><td class="mono">WS-104</td><td>Windows 11 Pro</td><td>aktiv</td><td>12.06.2026</td></tr><tr><td class="mono">WS-105</td><td>Windows 11 Pro</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">WS-106</td><td>Windows 11 Pro</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">WS-107</td><td>Windows 11 Pro</td><td>aktiv</td><td>06.06.2026</td></tr><tr><td class="mono">WS-108</td><td>Windows 11 Pro</td><td>aktiv</td><td>07.06.2026</td></tr><tr><td class="mono">WS-109</td><td>Windows 11 Pro</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">WS-110</td><td>Windows 11 Pro</td><td>aktiv</td><td>09.06.2026</td></tr><tr><td class="mono">WS-111</td><td>Windows 11 Pro</td><td>aktiv</td><td>12.06.2026</td></tr><tr><td class="mono">WS-112</td><td>Windows 11 Pro</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">WS-113</td><td>Windows 11 Pro</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">WS-114</td><td>Windows 11 Pro</td><td>aktiv</td><td>15.06.2026</td></tr><tr><td class="mono">WS-115</td><td>Windows 11 Pro</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">WS-116</td><td>Windows 11 Pro</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">WS-117</td><td>Windows 10 Pro</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">WS-118</td><td>Windows 11 Pro</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">WS-119</td><td>Windows 11 Pro</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">WS-120</td><td>Windows 11 Pro</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">WS-121</td><td>Windows 10 Pro</td><td>aktiv</td><td>10.06.2026</td></tr><tr><td class="mono">WS-122</td><td>Windows 10 Pro</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">WS-123</td><td>Windows 10 Pro</td><td>aktiv</td><td>13.06.2026</td></tr><tr><td class="mono">WS-124</td><td>Windows 10 Pro</td><td>aktiv</td><td>23.06.2026</td></tr><tr><td class="mono">WS-125</td><td>Windows 11 Pro</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">WS-126</td><td>Windows 10 Pro</td><td>aktiv</td><td>22.06.2026</td></tr><tr><td class="mono">WS-127</td><td>Windows 10 Pro</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">WS-128</td><td>Windows 11 Pro</td><td>aktiv</td><td>16.06.2026</td></tr><tr><td class="mono">WS-129</td><td>Windows 10 Pro</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">WS-130</td><td>Windows 10 Pro</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">WS-131</td><td>Windows 11 Pro</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">WS-132</td><td>Windows 11 Pro</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">WS-133</td><td>Windows 11 Pro</td><td>aktiv</td><td>29.06.2026</td></tr><tr><td class="mono">WS-134</td><td>Windows 11 Pro</td><td>aktiv</td><td>26.06.2026</td></tr><tr><td class="mono">WS-135</td><td>Windows 11 Pro</td><td>aktiv</td><td>13.06.2026</td></tr><tr><td class="mono">WS-136</td><td>Windows 10 Pro</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">WS-137</td><td>Windows 10 Pro</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">WS-138</td><td>Windows 11 Pro</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">WS-139</td><td>Windows 10 Pro</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">WS-140</td><td>Windows 11 Pro</td><td>aktiv</td><td>10.06.2026</td></tr><tr><td class="mono">WS-141</td><td>Windows 11 Pro</td><td>aktiv</td><td>23.06.2026</td></tr><tr><td class="mono">WS-142</td><td>Windows 11 Pro</td><td>aktiv</td><td>18.06.2026</td></tr><tr><td class="mono">WS-143</td><td>Windows 11 Pro</td><td>aktiv</td><td>12.06.2026</td></tr><tr><td class="mono">WS-144</td><td>Windows 10 Pro</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">WS-145</td><td>Windows 11 Pro</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">WS-146</td><td>Windows 11 Pro</td><td>aktiv</td><td>11.06.2026</td></tr><tr><td class="mono">WS-147</td><td>Windows 11 Pro</td><td>aktiv</td><td>19.06.2026</td></tr><tr><td class="mono">WS-148</td><td>Windows 10 Pro</td><td>aktiv</td><td>13.06.2026</td></tr><tr><td class="mono">WS-149</td><td>Windows 11 Pro</td><td>aktiv</td><td>11.06.2026</td></tr><tr><td class="mono">WS-150</td><td>Windows 11 Pro</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">WS-151</td><td>Windows 11 Pro</td><td>aktiv</td><td>13.06.2026</td></tr><tr><td class="mono">WS-152</td><td>Windows 10 Pro</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">WS-153</td><td>Windows 11 Pro</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">WS-154</td><td>Windows 11 Pro</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">WS-155</td><td>Windows 11 Pro</td><td>aktiv</td><td>08.06.2026</td></tr><tr><td class="mono">WS-156</td><td>Windows 10 Pro</td><td>aktiv</td><td>10.06.2026</td></tr><tr><td class="mono">WS-157</td><td>Windows 10 Pro</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">WS-158</td><td>Windows 11 Pro</td><td>aktiv</td><td>07.06.2026</td></tr><tr><td class="mono">WS-159</td><td>Windows 10 Pro</td><td>aktiv</td><td>13.06.2026</td></tr><tr><td class="mono">WS-160</td><td>Windows 11 Pro</td><td>aktiv</td><td>19.06.2026</td></tr><tr><td class="mono">WS-161</td><td>Windows 11 Pro</td><td>aktiv</td><td>25.06.2026</td></tr><tr><td class="mono">WS-162</td><td>Windows 11 Pro</td><td>aktiv</td><td>21.06.2026</td></tr><tr><td class="mono">WS-163</td><td>Windows 11 Pro</td><td>aktiv</td><td>27.06.2026</td></tr><tr><td class="mono">WS-164</td><td>Windows 10 Pro</td><td>aktiv</td><td>24.06.2026</td></tr><tr><td class="mono">WS-165</td><td>Windows 11 Pro</td><td>aktiv</td><td>20.06.2026</td></tr><tr><td class="mono">WS-166</td><td>Windows 10 Pro</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">WS-167</td><td>Windows 10 Pro</td><td>aktiv</td><td>17.06.2026</td></tr><tr><td class="mono">WS-168</td><td>Windows 11 Pro</td><td>aktiv</td><td>13.06.2026</td></tr><tr><td class="mono">WS-169</td><td>Windows 11 Pro</td><td>aktiv</td><td>11.06.2026</td></tr><tr><td class="mono">WS-170</td><td>Windows 11 Pro</td><td>aktiv</td><td>28.06.2026</td></tr><tr><td class="mono">WS-STALE-02</td><td>Windows 11 Pro</td><td>aktiv</td><td>01.01.2026</td></tr><tr><td class="mono">WS-STALE-03</td><td>Windows 11 Pro</td><td>aktiv</td><td>21.09.2025</td></tr><tr><td class="mono">WS-STALE-04</td><td>Windows 11 Pro</td><td>aktiv</td><td>03.02.2026</td></tr><tr><td class="mono">WS-STALE-05</td><td>Windows 11 Pro</td><td>aktiv</td><td>28.01.2026</td></tr><tr><td class="mono">WS-STALE-06</td><td>Windows 11 Pro</td><td>aktiv</td><td>27.11.2025</td></tr><tr><td class="mono">WS-STALE-07</td><td>Windows 11 Pro</td><td>aktiv</td><td>09.09.2025</td></tr><tr><td class="mono">WS-STALE-08</td><td>Windows 11 Pro</td><td>aktiv</td><td>06.01.2026</td></tr><tr><td class="mono">WS-ALT-01</td><td>Windows 11 Pro</td><td>aktiv</td><td>30.06.2026</td></tr><tr><td class="mono">WS-ALT-02</td><td>Windows 8.1 Pro</td><td>aktiv</td><td>10.06.2026</td></tr><tr><td class="mono">SRV-ALT-01</td><td>Windows Server 2012 R2</td><td>aktiv</td><td>26.06.2026</td></tr></tbody></table></details>
+<details class="anhang"><summary>Lizenzen</summary><table><thead><tr><th>Paket</th><th>SKU</th><th>Gekauft</th><th>Zugewiesen</th></tr></thead><tbody><tr><td>Microsoft 365 E3</td><td class="mono">SPE_E3</td><td class="num">160</td><td class="num">133</td></tr><tr><td>Microsoft 365 E5</td><td class="mono">SPE_E5</td><td class="num">5</td><td class="num">1</td></tr><tr><td>Microsoft 365 Business Premium</td><td class="mono">SPB</td><td class="num">20</td><td class="num">1</td></tr></tbody></table></details>
+<details class="anhang"><summary>Conditional-Access-Policies</summary><table><thead><tr><th>Name</th><th>Status</th><th>Beschreibung</th></tr></thead><tbody><tr><td>Legacy-Authentifizierung blockieren</td><td>enabled</td><td>Blockiert veraltete Authentifizierungsprotokolle</td></tr><tr><td>MFA fuer alle (Testphase)</td><td>enabledForReportingButNotEnforced</td><td>Wuerde MFA breit erzwingen – laeuft seit &gt;90 Tagen nur im Report-Only-Modus</td></tr><tr><td>MFA fuer alle Nutzer (aktiv)</td><td>enabled</td><td>Erzwingt MFA fuer alle Cloud-Apps und Nutzer</td></tr></tbody></table></details>
+<details class="anhang"><summary>Enterprise Apps</summary><table><thead><tr><th>Name</th><th>Hochprivilegierte Berechtigungen</th></tr></thead><tbody><tr><td>Backup Connector</td><td>Directory.ReadWrite.All</td></tr><tr><td>Mail Archiv Service</td><td>Mail.Read, Mail.ReadWrite</td></tr><tr><td>Teams Helfer Bot</td><td></td></tr><tr><td>CRM Sync (neu)</td><td>Directory.ReadWrite.All, User.ReadWrite.All</td></tr></tbody></table></details>
+  </section>
+
+  <div class="fuss">
+    Lagebild 1.0 · Report erstellt am 02.07.2026, 21:31 Uhr · Domäne muster-maschinenbau.local · Tenant 8f4b2c9a-7d31-4e55-9a01-3b6d2f1e77aa<br>
+    Alle Daten wurden lokal und ausschließlich lesend erhoben. Keine Telemetrie, keine Übermittlung an Dritte.
+  </div>
+</div>
+
+<script>
+  function alleDetails(auf) {
+    document.querySelectorAll('details.finding, details.anhang').forEach(function (d) { d.open = auf; });
+  }
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details').forEach(function (d) { d.open = true; });
+  });
+</script>
+</body>
+</html>
+

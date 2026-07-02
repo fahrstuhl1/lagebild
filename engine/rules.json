@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0",
+  "regelwerkVersion": "1.0",
+  "beschreibung": "Deklaratives Regelwerk fuer Lagebild V1. Die Auswertungslogik je Regel-ID steckt in Invoke-Analysis.ps1; hier stehen Metadaten, Schwellwerte und die verwendeten Textbausteine. Texte liegen in texts.de.json, Preise in pricing.json.",
+  "regeln": [
+    {
+      "id": "1", "quelle": "ad", "kategorie": "Kontenhygiene",
+      "titel": "Verwaiste Benutzerkonten",
+      "bedingung": "AD-Benutzer aktiviert und (lastLogon aelter als staleDays oder nie angemeldet)",
+      "severity": "dynamisch", "textKeys": ["1"],
+      "params": { "staleDays": 90, "redAtCount": 10 }
+    },
+    {
+      "id": "2", "quelle": "ad", "kategorie": "Kontenhygiene",
+      "titel": "Verwaiste Computerkonten",
+      "bedingung": "AD-Computer aktiviert und lastLogon aelter als staleDays",
+      "severity": "gelb", "textKeys": ["2"],
+      "params": { "staleDays": 90 }
+    },
+    {
+      "id": "3", "quelle": "ad", "kategorie": "Kennwortrichtlinie",
+      "titel": "Kennwort laeuft nie ab (ausserhalb Service-OU)",
+      "bedingung": "AD-Benutzer pwdNeverExpires und OU passt nicht auf serviceAccountOuPattern; rot wenn Mitglied privilegierter Gruppe",
+      "severity": "dynamisch", "textKeys": ["3"],
+      "params": { "serviceAccountOuPattern": "OU=Service Accounts" }
+    },
+    {
+      "id": "4", "quelle": "ad", "kategorie": "Privilegierte Konten",
+      "titel": "Domain/Enterprise Admins",
+      "bedingung": "Gruppe Domain Admins oder Enterprise Admins mit mehr als maxMembers Mitgliedern (gelb) bzw. deaktivierten/veralteten Mitgliedern (rot)",
+      "severity": "dynamisch", "textKeys": ["4a", "4b"],
+      "params": { "maxMembers": 5, "staleDays": 90 }
+    },
+    {
+      "id": "5", "quelle": "ad", "kategorie": "Betriebssysteme",
+      "titel": "Nicht mehr unterstuetzte Betriebssysteme",
+      "bedingung": "Server bis einschliesslich 2012 R2 oder Client bis einschliesslich Windows 8.1",
+      "severity": "rot", "textKeys": ["5"],
+      "params": { "unsupportedBuildsBelow": { "client": "6.4", "server": "6.4" } }
+    },
+    {
+      "id": "6", "quelle": "ad", "kategorie": "Betriebssysteme",
+      "titel": "Domain Controller lange nicht neu gestartet",
+      "bedingung": "DC lastBootTime aelter als bootWarnDays (Patch-Stand-Indiz)",
+      "severity": "info", "textKeys": ["6"],
+      "params": { "bootWarnDays": 180 }
+    },
+    {
+      "id": "7", "quelle": "entra", "kategorie": "Lizenzkosten",
+      "titel": "Bezahllizenzen auf inaktiven Konten",
+      "bedingung": "Entra-Konto mit bezahlter Lizenz und lastSignIn aelter als staleDays; Kosten = Stueck x Monatspreis",
+      "severity": "dynamisch", "textKeys": ["7"],
+      "params": { "staleDays": 60, "redAtEurPerYear": 500 }
+    },
+    {
+      "id": "8", "quelle": "entra", "kategorie": "Identitaetssicherheit",
+      "titel": "Admin-Rollen ohne MFA-Faehigkeit",
+      "bedingung": "Entra-Konto mit mindestens einer Admin-Rolle und mfaCapable = false",
+      "severity": "rot", "textKeys": ["8"],
+      "params": {}
+    },
+    {
+      "id": "9", "quelle": "entra", "kategorie": "Privilegierte Konten",
+      "titel": "Anzahl Global Admins",
+      "bedingung": "Anzahl Global Administrators groesser gaMax oder kleiner gaMin",
+      "severity": "gelb", "textKeys": ["9"],
+      "params": { "gaMax": 4, "gaMin": 2 }
+    },
+    {
+      "id": "10", "quelle": "entra", "kategorie": "Gastkonten",
+      "titel": "Veraltete Gastkonten",
+      "bedingung": "Entra-Gast mit lastSignIn aelter als staleDays oder nie angemeldet",
+      "severity": "gelb", "textKeys": ["10"],
+      "params": { "staleDays": 180 }
+    },
+    {
+      "id": "11", "quelle": "entra", "kategorie": "Conditional Access",
+      "titel": "MFA-Durchsetzung per Conditional Access",
+      "bedingung": "Keine aktive Policy erzwingt MFA breit (rot); Policies im Report-Only-Modus aelter als reportOnlyStaleDays (info)",
+      "severity": "dynamisch", "textKeys": ["11a", "11b"],
+      "params": { "reportOnlyStaleDays": 90 }
+    },
+    {
+      "id": "12", "quelle": "entra", "kategorie": "App-Registrierungen",
+      "titel": "Enterprise Apps mit hohen Berechtigungen",
+      "bedingung": "Enterprise App mit mindestens einer hochprivilegierten Graph-Berechtigung",
+      "severity": "gelb", "textKeys": ["12"],
+      "params": {}
+    },
+    {
+      "id": "13", "quelle": "hybrid", "kategorie": "Hybrid-Synchronisation",
+      "titel": "Entra-Connect-Synchronisation",
+      "bedingung": "Sync deaktiviert oder lastSyncDateTime aelter als syncStaleHours bei vorhandenen Sync-Konten",
+      "severity": "rot", "textKeys": ["13"],
+      "params": { "syncStaleHours": 24 }
+    },
+    {
+      "id": "14", "quelle": "hybrid", "kategorie": "Hybrid-Privilegien",
+      "titel": "Admin-Konten ohne Gegenstueck",
+      "bedingung": "Nur-Cloud-Konto mit Admin-Rolle ohne lokales Pendant bzw. lokaler Admin ohne Cloud-Pendant",
+      "severity": "gelb", "textKeys": ["14"],
+      "params": {}
+    },
+    {
+      "id": "15", "quelle": "hybrid", "kategorie": "Hybrid-Konsistenz",
+      "titel": "UPN-/Attributabweichungen",
+      "bedingung": "Gematchte Konten mit abweichendem UPN zwischen AD und Entra",
+      "severity": "info", "textKeys": ["15"],
+      "params": {}
+    }
+  ]
+}

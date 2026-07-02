@@ -1,0 +1,15 @@
+{
+  "_hinweis": "Anpassbare Preistabelle fuer Regel 7 (Lizenzkosten). Werte sind Richtwerte (Listenpreis, netto, EUR pro Nutzer und Monat, Stand 2026) und sollten an den tatsaechlichen Vertrag angepasst werden. Schluessel ist die skuPartNumber aus dem Snapshot. 'paid=false' schliesst kostenlose SKUs von der Kostenrechnung aus.",
+  "waehrung": "EUR",
+  "preiseProNutzerProMonat": {
+    "O365_BUSINESS_ESSENTIALS": { "name": "Microsoft 365 Business Basic", "eur": 6.10, "paid": true },
+    "O365_BUSINESS_PREMIUM":    { "name": "Microsoft 365 Business Standard", "eur": 12.90, "paid": true },
+    "SPB":                      { "name": "Microsoft 365 Business Premium", "eur": 20.60, "paid": true },
+    "ENTERPRISEPACK":           { "name": "Office 365 E3", "eur": 21.10, "paid": true },
+    "SPE_E3":                   { "name": "Microsoft 365 E3", "eur": 34.40, "paid": true },
+    "SPE_E5":                   { "name": "Microsoft 365 E5", "eur": 54.90, "paid": true },
+    "EXCHANGESTANDARD":         { "name": "Exchange Online (Plan 1)", "eur": 3.70, "paid": true },
+    "FLOW_FREE":                { "name": "Power Automate (kostenlos)", "eur": 0.0, "paid": false },
+    "TEAMS_EXPLORATORY":        { "name": "Teams Exploratory", "eur": 0.0, "paid": false }
+  }
+}

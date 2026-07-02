@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagebild – {{FIRMENNAME}}</title>
+<style>
+  :root {
+    --akzent: #1f3d5c;
+    --akzent-hell: #eef2f7;
+    --text: #1a1a1a;
+    --grau: #5b6470;
+    --linie: #d9dee4;
+    --rot: #b3261e;      --rot-bg: #fbeae8;
+    --gelb: #9a6700;     --gelb-bg: #fdf3df;
+    --gruen: #1f6b3b;    --gruen-bg: #e7f3ec;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text); line-height: 1.5; margin: 0;
+    background: #f4f5f7; font-size: 15px;
+  }
+  .blatt {
+    max-width: 940px; margin: 0 auto; background: #fff;
+    padding: 40px 48px; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  }
+  h1, h2, h3 { color: var(--akzent); font-weight: 600; line-height: 1.25; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  h2 {
+    font-size: 21px; margin: 40px 0 14px;
+    border-bottom: 2px solid var(--akzent); padding-bottom: 6px;
+  }
+  h3 { font-size: 16px; margin: 20px 0 8px; }
+  p { margin: 8px 0; }
+  a { color: var(--akzent); }
+  .grau { color: var(--grau); }
+  .klein { font-size: 13px; }
+  .mono { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 12px; }
+
+  /* Deckblatt */
+  .deckblatt { border-bottom: 3px solid var(--akzent); padding-bottom: 20px; margin-bottom: 8px; }
+  .deckblatt .produkt { letter-spacing: .18em; text-transform: uppercase; font-size: 13px; color: var(--grau); }
+  .vertrauen {
+    display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 3px;
+    background: var(--akzent-hell); color: var(--akzent); font-size: 12.5px;
+  }
+  .kennzahlzeile { margin-top: 14px; font-size: 14px; color: var(--grau); }
+  .kennzahlzeile strong { color: var(--text); }
+
+  /* Ampel-Kacheln */
+  .kacheln { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0; }
+  .kachel {
+    flex: 1 1 150px; border: 1px solid var(--linie); border-radius: 6px;
+    padding: 14px 16px; text-align: center;
+  }
+  .kachel .zahl { font-size: 34px; font-weight: 700; line-height: 1; }
+  .kachel .label { font-size: 12.5px; color: var(--grau); margin-top: 6px; text-transform: uppercase; letter-spacing: .04em; }
+  .kachel.rot   { background: var(--rot-bg); }   .kachel.rot .zahl   { color: var(--rot); }
+  .kachel.gelb  { background: var(--gelb-bg); }  .kachel.gelb .zahl  { color: var(--gelb); }
+  .kachel.gruen { background: var(--gruen-bg); } .kachel.gruen .zahl { color: var(--gruen); }
+  .kachel.euro  { background: var(--akzent-hell); }
+  .kachel.euro .zahl { color: var(--akzent); font-size: 26px; }
+
+  /* Top-Findings */
+  ol.top { margin: 10px 0; padding-left: 22px; }
+  ol.top li { margin: 7px 0; }
+  .pill {
+    display: inline-block; min-width: 9px; padding: 1px 8px; border-radius: 10px;
+    font-size: 11px; font-weight: 600; vertical-align: middle; margin-right: 6px;
+    text-transform: uppercase; letter-spacing: .03em;
+  }
+  .pill.rot { background: var(--rot); color: #fff; }
+  .pill.gelb { background: var(--gelb); color: #fff; }
+  .pill.info { background: #4a5a6a; color: #fff; }
+  .pill.gruen { background: var(--gruen); color: #fff; }
+
+  /* Tabellen */
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 9px; border-bottom: 1px solid var(--linie); vertical-align: top; }
+  th { background: var(--akzent-hell); color: var(--akzent); font-weight: 600; }
+  tbody tr:nth-child(even) { background: #fafbfc; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 18px; margin: 8px 0; font-size: 14px; }
+  .kv dt { color: var(--grau); }
+  .kv dd { margin: 0; }
+
+  /* Findings */
+  .finding { border: 1px solid var(--linie); border-left-width: 5px; border-radius: 5px; margin: 12px 0; }
+  .finding.rot  { border-left-color: var(--rot); }
+  .finding.gelb { border-left-color: var(--gelb); }
+  .finding.info { border-left-color: #4a5a6a; }
+  .finding > summary { list-style: none; cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--akzent); }
+  .finding > summary::-webkit-details-marker { display: none; }
+  .finding > summary .titel { font-size: 15.5px; }
+  .finding .inhalt { padding: 0 16px 14px; }
+  .finding .meta { font-size: 12.5px; color: var(--grau); font-weight: 400; }
+  .empfehlung { background: var(--akzent-hell); border-radius: 4px; padding: 8px 12px; margin-top: 8px; font-size: 13.5px; }
+  .empfehlung strong { color: var(--akzent); }
+  .objekte { columns: 2; column-gap: 24px; font-size: 12.5px; margin-top: 8px; }
+  .objekte div { break-inside: avoid; padding: 1px 0; }
+
+  /* Delta */
+  .del-neu    { color: var(--gruen); }
+  .del-weg    { color: var(--rot); text-decoration: line-through; }
+  .highlight-box { background: var(--rot-bg); border: 1px solid #ecc7c3; border-radius: 5px; padding: 10px 14px; margin: 10px 0; }
+  .highlight-box .pill { background: var(--rot); color:#fff; }
+  .beispiel-wz { position: relative; border: 1px dashed #b9c2cc; border-radius: 6px; padding: 14px 16px; background: #fbfcfd; }
+  .beispiel-tag {
+    display: inline-block; background: #6b7684; color: #fff; font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 3px; margin-bottom: 8px;
+  }
+
+  details.anhang > summary { cursor: pointer; font-weight: 600; color: var(--akzent); padding: 8px 0; }
+  .werkzeugleiste { margin: 8px 0 0; }
+  .btn {
+    font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid var(--linie);
+    background: #fff; border-radius: 4px; cursor: pointer; color: var(--akzent);
+  }
+  .fuss { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--linie); font-size: 12px; color: var(--grau); }
+  .warnung { background: var(--gelb-bg); border: 1px solid #e8d6a8; border-radius: 5px; padding: 10px 14px; margin: 14px 0; font-size: 13.5px; }
+
+  @media print {
+    body { background: #fff; font-size: 11.5px; }
+    .blatt { box-shadow: none; max-width: none; margin: 0; padding: 0 12mm; }
+    .no-print { display: none !important; }
+    h2 { margin-top: 22px; }
+    section { break-inside: avoid; }
+    .seite-umbruch { break-before: page; }
+    .seite-zusammen { break-inside: avoid; }
+    details:not([open]) > *:not(summary) { display: block !important; }
+    details > summary { list-style: none; }
+    .kachel .zahl { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="blatt">
+
+  <section class="deckblatt">
+    <div class="produkt">{{PRODUKT}} · IT-Bestands- und Veränderungsreport</div>
+    <h1>{{FIRMENNAME}}</h1>
+    <div class="vertrauen">Automatisch erhoben · Stand {{ERHEBUNG_DATUM}}</div>
+    <div class="kennzahlzeile">{{OBJEKT_KENNZAHLEN}}</div>
+  </section>
+
+  {{WARN_HINWEIS}}
+
+  <section class="seite-zusammen">
+    <h2>Management-Zusammenfassung</h2>
+    <div class="kacheln">{{AMPEL_KACHELN}}</div>
+    <h3>Die wichtigsten Punkte</h3>
+    <ol class="top">{{TOP_FINDINGS}}</ol>
+  </section>
+
+  <section>
+    <h2>Hybrid-Übersicht</h2>
+    {{HYBRID_INHALT}}
+  </section>
+
+  <section>
+    <h2>Veränderungen seit letztem Lauf</h2>
+    {{DELTA_INHALT}}
+  </section>
+
+  <section class="seite-umbruch">
+    <h2>Notfall-Steckbrief</h2>
+    <p class="klein grau">Die Seite zum Ausdrucken – wenn die IT-Verantwortung kurzfristig übernommen werden muss.</p>
+    {{NOTFALL_INHALT}}
+  </section>
+
+  <section class="seite-umbruch">
+    <h2>Alle Findings im Detail</h2>
+    <div class="werkzeugleiste no-print">
+      <button class="btn" onclick="alleDetails(true)">Alle ausklappen</button>
+      <button class="btn" onclick="alleDetails(false)">Alle einklappen</button>
+    </div>
+    {{FINDINGS_INHALT}}
+  </section>
+
+  <section class="seite-umbruch">
+    <h2>Anhang: Rohdaten</h2>
+    {{ANHANG_INHALT}}
+  </section>
+
+  <div class="fuss">
+    {{PRODUKT}} {{PRODUKT_VERSION}} · Report erstellt am {{ANALYSE_DATUM}} · Domäne {{DOMAIN}} · Tenant {{TENANT}}<br>
+    Alle Daten wurden lokal und ausschließlich lesend erhoben. Keine Telemetrie, keine Übermittlung an Dritte.
+  </div>
+</div>
+
+<script>
+  function alleDetails(auf) {
+    document.querySelectorAll('details.finding, details.anhang').forEach(function (d) { d.open = auf; });
+  }
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details').forEach(function (d) { d.open = true; });
+  });
+</script>
+</body>
+</html>

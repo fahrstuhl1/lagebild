@@ -1,0 +1,105 @@
+{
+  "_hinweis": "Deutsche Textbausteine je Finding. Platzhalter: {count}, {eur}, {eurJahr}, {namen}, {details}. 'summary' ist der eine verstaendliche Satz fuer die Management-Zusammenfassung (ohne Fachjargon).",
+  "1": {
+    "titel": "Verwaiste Benutzerkonten",
+    "beschreibung": "{count} aktive Benutzerkonten haben sich seit mehr als 90 Tagen nicht angemeldet. Solche Konten sind ein bevorzugtes Angriffsziel und sollten deaktiviert werden.",
+    "empfehlung": "Konten prüfen und deaktivieren; nach einer Karenzzeit löschen. Betroffen u. a.: {namen}.",
+    "summary": "{count} Benutzerkonten sind seit über 90 Tagen ungenutzt und sollten deaktiviert werden."
+  },
+  "2": {
+    "titel": "Verwaiste Computerkonten",
+    "beschreibung": "{count} aktive Computerkonten haben sich seit mehr als 90 Tagen nicht angemeldet. Sie deuten auf ausgemusterte oder verwaiste Geräte hin.",
+    "empfehlung": "Geräte verifizieren und Computerkonten bereinigen. Betroffen u. a.: {namen}.",
+    "summary": "{count} Computerkonten sind seit über 90 Tagen inaktiv."
+  },
+  "3": {
+    "titel": "Kennwörter ohne Ablaufdatum",
+    "beschreibung": "{count} Konten mit dauerhaft gültigem Kennwort liegen außerhalb der dokumentierten Service-Konten-OU. Dauerhaft gültige Kennwörter privilegierter Konten sind besonders kritisch.",
+    "empfehlung": "Kennwortablauf aktivieren oder Konten in die Service-Konten-OU verschieben und dokumentieren. Betroffen: {namen}.",
+    "summary": "{count} Konten haben ein Kennwort, das nie abläuft – davon mindestens eines mit Administratorrechten."
+  },
+  "4a": {
+    "titel": "Zu viele Domain/Enterprise Admins",
+    "beschreibung": "Die Gruppe {details} enthält {count} Mitglieder. Ein kleiner, klar begründeter Kreis privilegierter Konten reduziert die Angriffsfläche.",
+    "empfehlung": "Mitgliederkreis auf das Notwendige reduzieren und regelmäßig rezertifizieren.",
+    "summary": "{count} Konten haben höchste Administratorrechte in {details} – mehr als empfohlen."
+  },
+  "4b": {
+    "titel": "Veraltete Konten mit Höchstrechten",
+    "beschreibung": "{count} deaktivierte oder seit langem ungenutzte Konten sind weiterhin Mitglied höchstprivilegierter Gruppen. Das ist ein unmittelbares Sicherheitsrisiko.",
+    "empfehlung": "Betroffene Konten sofort aus den privilegierten Gruppen entfernen. Betroffen: {namen}.",
+    "summary": "{count} stillgelegte Konten besitzen weiterhin höchste Administratorrechte."
+  },
+  "5": {
+    "titel": "Betriebssysteme ohne Herstellersupport",
+    "beschreibung": "{count} Systeme laufen mit einem Betriebssystem ohne Sicherheitsupdates (z. B. Windows 7/8.1, Server 2012 R2). Sie sind dauerhaft verwundbar.",
+    "empfehlung": "Systeme kurzfristig ablösen oder isolieren. Betroffen: {namen}.",
+    "summary": "{count} Geräte laufen mit veralteten Betriebssystemen ohne Sicherheitsupdates."
+  },
+  "6": {
+    "titel": "Domain Controller lange nicht neu gestartet",
+    "beschreibung": "{count} Domain Controller wurden seit ungewöhnlich langer Zeit nicht neu gestartet. Das kann auf ausstehende Sicherheitsupdates hindeuten.",
+    "empfehlung": "Patch-Stand prüfen und Wartungsfenster einplanen. Betroffen: {namen}.",
+    "summary": "{count} Domain Controller wurden lange nicht neu gestartet – Patch-Stand prüfen."
+  },
+  "7": {
+    "titel": "Bezahllizenzen auf inaktiven Konten",
+    "beschreibung": "{count} kostenpflichtige Microsoft-365-Lizenzen sind Konten zugewiesen, die sich seit über 60 Tagen nicht angemeldet haben. Das verursacht rund {eur} pro Monat ({eurJahr} pro Jahr) an vermeidbaren Kosten.",
+    "empfehlung": "Lizenzen einziehen oder herabstufen. Betroffen: {namen}.",
+    "summary": "{count} ungenutzte Bezahllizenzen kosten rund {eurJahr} pro Jahr unnötig."
+  },
+  "8": {
+    "titel": "Administratoren ohne MFA",
+    "beschreibung": "{count} Konten mit Administratorrollen können keine Multifaktor-Authentifizierung nutzen. Kompromittierte Admin-Zugänge ohne MFA sind das häufigste Einfallstor.",
+    "empfehlung": "MFA für alle administrativen Konten verpflichtend einrichten. Betroffen: {namen}.",
+    "summary": "{count} Administratorkonten sind nicht durch Multifaktor-Authentifizierung geschützt."
+  },
+  "9": {
+    "titel": "Anzahl globaler Administratoren",
+    "beschreibung": "Es sind {count} globale Administratoren vorhanden. Empfohlen sind zwei bis vier – genug für den Betrieb, wenige genug für die Sicherheit. Zwei Break-Glass-Konten sollten dabei bewusst vorgehalten werden.",
+    "empfehlung": "Anzahl globaler Administratoren auf zwei bis vier reduzieren; Notfallkonten dokumentieren.",
+    "summary": "Es gibt {count} globale Administratoren – außerhalb des empfohlenen Bereichs von zwei bis vier."
+  },
+  "10": {
+    "titel": "Veraltete Gastkonten",
+    "beschreibung": "{count} Gastkonten haben sich seit über 180 Tagen nicht angemeldet. Ungenutzte Gastzugänge erweitern die Angriffsfläche unnötig.",
+    "empfehlung": "Gastkonten prüfen und entfernen. Betroffen u. a.: {namen}.",
+    "summary": "{count} externe Gastkonten sind seit über einem halben Jahr ungenutzt."
+  },
+  "11a": {
+    "titel": "MFA wird nicht breit erzwungen",
+    "beschreibung": "Keine aktive Conditional-Access-Richtlinie erzwingt Multifaktor-Authentifizierung für alle Nutzer. Damit ist der wichtigste Basisschutz für Cloud-Konten nicht wirksam.",
+    "empfehlung": "Eine Conditional-Access-Richtlinie aktivieren, die MFA für alle Nutzer und Apps verpflichtend macht.",
+    "summary": "Multifaktor-Authentifizierung wird nicht für alle Nutzer erzwungen."
+  },
+  "11b": {
+    "titel": "Richtlinien dauerhaft im Testmodus",
+    "beschreibung": "{count} Conditional-Access-Richtlinien laufen seit über 90 Tagen nur im Report-Only-Modus und schützen daher nicht aktiv.",
+    "empfehlung": "Report-Only-Richtlinien auswerten und scharf schalten. Betroffen: {namen}.",
+    "summary": "{count} Sicherheitsrichtlinien laufen dauerhaft nur im Testmodus."
+  },
+  "12": {
+    "titel": "Enterprise Apps mit weitreichenden Rechten",
+    "beschreibung": "{count} registrierte Anwendungen besitzen hochprivilegierte Berechtigungen auf das Verzeichnis oder Postfächer. Solche Apps sind lohnende Ziele und müssen begründet sein.",
+    "empfehlung": "Berechtigungen der Apps prüfen und auf das Notwendige reduzieren. Betroffen: {namen}.",
+    "summary": "{count} Anwendungen haben weitreichende Zugriffsrechte auf Verzeichnis oder E-Mail."
+  },
+  "13": {
+    "titel": "Hybrid-Synchronisation gestört",
+    "beschreibung": "Die Synchronisation zwischen lokalem Active Directory und Entra ID ist gestört oder älter als 24 Stunden. Änderungen an Konten und Sperrungen kommen dann nicht in der Cloud an ({details}).",
+    "empfehlung": "Entra-Connect-Server und Synchronisationsdienst umgehend prüfen.",
+    "summary": "Die Verbindung zwischen lokalem AD und Microsoft 365 synchronisiert nicht mehr zuverlässig."
+  },
+  "14": {
+    "titel": "Admin-Konten ohne Gegenstück",
+    "beschreibung": "{count} administrative Konten existieren nur in einer der beiden Welten (nur Cloud bzw. nur lokal). Solche Konten werden bei Sperrungen leicht übersehen.",
+    "empfehlung": "Reine Cloud- und reine lokale Admin-Konten bewusst dokumentieren oder angleichen. Betroffen: {namen}.",
+    "summary": "{count} Administratorkonten existieren nur in der Cloud oder nur lokal – leicht zu übersehen."
+  },
+  "15": {
+    "titel": "Abweichende Anmeldenamen",
+    "beschreibung": "Bei {count} synchronisierten Konten weicht der Anmeldename (UPN) zwischen lokalem AD und Entra ID ab. Das kann Anmeldeprobleme und Fehlzuordnungen verursachen.",
+    "empfehlung": "UPN-Attribute zwischen beiden Welten angleichen. Beispiele: {namen}.",
+    "summary": "Bei {count} Konten unterscheidet sich der Anmeldename zwischen lokal und Cloud."
+  }
+}
